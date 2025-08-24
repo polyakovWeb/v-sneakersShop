@@ -61,7 +61,7 @@ export function useData() {
       // добавляем дополнительные свойства товара для удобства при фильтрации/сортировке
       data = data.map((item) => ({ ...item, isFavorite: false, favoriteItemsID: null }))
 
-      return data
+      items.value = data
     } catch (error) {
       console.log(error)
     }
@@ -85,7 +85,7 @@ export function useData() {
 
       return { ...oldItem, isFavorite: false, favoriteItemsID: null }
     })
-    return newItemsArr
+    items.value = newItemsArr
   }
 
   return {

@@ -18,8 +18,8 @@ const {
 } = useData()
 
 onMounted(async () => {
-  items.value = await getItems()
-  items.value = await getFavorites()
+  await getItems()
+  await getFavorites()
 })
 </script>
 
