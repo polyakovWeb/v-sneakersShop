@@ -10,11 +10,14 @@ import { useData } from './composables/useData'
 const {
   items,
   isCartOpened,
+  cart,
   updateItems,
   toggleFavoriteStatus,
   toggleCartVisible,
   getItems,
   getFavorites,
+  cartButtonAction,
+  deleteFromCart,
 } = useData()
 
 onMounted(async () => {
@@ -24,12 +27,22 @@ onMounted(async () => {
 </script>
 
 <template>
-  <CartTab v-if="isCartOpened" :toggle-cart-visible :class="{ 'overflow-y-auto': isCartOpened }" />
+  <CartTab
+    v-if="isCartOpened"
+    :toggle-cart-visible="toggleCartVisible"
+    :class="{ 'overflow-y-auto': isCartOpened }"
+    :cart="cart"
+    :deleteFromCart="deleteFromCart"
+  />
   <div class="w-4/5 m-auto bg-white rounded-xl my-21 shadow-xl">
     <ShopHeader :toggle-cart-visible />
     <div>
       <SearchBar @update-items="(filters) => updateItems(filters)" />
-      <CardList :items="items" :toggle-favorite-status="toggleFavoriteStatus" />
+      <CardList
+        :items="items"
+        :toggle-favorite-status="toggleFavoriteStatus"
+        :cartButtonAction="cartButtonAction"
+      />
     </div>
   </div>
 </template>

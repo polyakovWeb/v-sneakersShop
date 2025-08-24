@@ -1,7 +1,7 @@
 <script setup>
 import CardItem from './CardItem.vue'
 
-defineProps({ items: Array, toggleFavoriteStatus: Function })
+defineProps({ items: Array, toggleFavoriteStatus: Function, cartButtonAction: Function })
 </script>
 
 <template>
@@ -12,9 +12,10 @@ defineProps({ items: Array, toggleFavoriteStatus: Function })
       :title="item.title"
       :price="item.price"
       :imageUrl="item.imageUrl"
-      :isChecked="item.isChecked"
+      :isAddedToCart="item.isAddedToCart"
       :isFavorite="item.isFavorite"
       :toggle-favorite-status="() => toggleFavoriteStatus(item)"
+      :cartButtonAction="() => cartButtonAction(item)"
     />
   </div>
 </template>

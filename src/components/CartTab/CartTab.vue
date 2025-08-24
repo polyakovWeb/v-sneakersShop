@@ -2,7 +2,7 @@
 import CartFooter from './CartFooter.vue'
 import CartHeader from './CartHeader.vue'
 import CartList from './CartList.vue'
-defineProps({ toggleCartVisible: Function })
+defineProps({ cart: Array, toggleCartVisible: Function, deleteFromCart: Function })
 </script>
 
 <template>
@@ -15,7 +15,7 @@ defineProps({ toggleCartVisible: Function })
     class="cart bg-white fixed right-0 top-0 w-2/5 h-full z-2 p-8 pr-5 pb-2 flex flex-col overflow-auto"
   >
     <CartHeader :toggle-cart-visible />
-    <CartList />
+    <CartList :deleteFromCart="deleteFromCart" :cart="cart" />
     <CartFooter class="justify-self-end mt-auto" />
   </div>
 </template>

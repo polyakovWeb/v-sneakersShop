@@ -1,12 +1,12 @@
 <script setup>
 defineProps({
-  id: Number,
   title: String,
   price: Number,
   imageUrl: String,
-  isChecked: Boolean,
   isFavorite: Boolean,
+  isAddedToCart: Boolean,
   toggleFavoriteStatus: Function,
+  cartButtonAction: Function,
 })
 </script>
 
@@ -29,8 +29,9 @@ defineProps({
       </div>
       <img
         class="cursor-pointer active:opacity-50"
-        :src="`${isChecked ? '/checked.svg' : '/plus.svg'}`"
+        :src="`${isAddedToCart ? '/checked.svg' : '/plus.svg'}`"
         alt="Add to cart"
+        @click="cartButtonAction()"
       />
     </div>
   </div>
