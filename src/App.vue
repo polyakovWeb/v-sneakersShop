@@ -13,8 +13,43 @@ const favorites = ref([])
 const isCartOpened = ref(false)
 
 const updateItems = async (filters) => {
-  const newItems = await getItems(filters)
-  items.value = newItems
+  const sortedItems = await getItems(filters)
+
+  favorites.value.forEach((element) => {
+    const modifedItem = sortedItems.find((item) => element.allItemsID === item.id)
+    if (modifedItem) {
+      modifedItem.isFavorite = true
+      modifedItem.favoriteItemsID = element.favoriteItemsID
+    }
+  })
+  items.value = sortedItems
+}
+
+const toggleFavoriteStatus = async (oldItem) => {
+  try {
+    // Если предмет находится в избранном, его нужно удалить, сменить статус
+    if (oldItem.isFavorite) {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/favorites/${oldItem.favoriteItemsID}`)
+      oldItem.isFavorite = false
+      oldItem.favoriteItemsID = null
+      // фильтруем имеющийся массив от удалённого элемента, чтобы не дублировать запрос
+      favorites.value = favorites.value.filter((item) => item.allItemsID != oldItem.id)
+    } else {
+      // иначе - товар не в избранном, его необходимо добавить
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/favorites`, {
+        allItemsID: oldItem.id,
+      })
+      oldItem.isFavorite = true
+      oldItem.favoriteItemsID = data.favoriteItemsID
+      // добавляем новый элемент в имеющийся массив, чтобы также не дублировать запрос
+      favorites.value.push({
+        allItemsID: oldItem.id,
+        favoriteItemsID: data.favoriteItemsID,
+      })
+    }
+  } catch (error) {
+    console.log(error)
+  }
 }
 
 const toggleCartVisible = () => {
@@ -50,7 +85,7 @@ onMounted(async () => {
     <ShopHeader :toggle-cart-visible />
     <div>
       <SearchBar @update-items="(filters) => updateItems(filters)" />
-      <CardList :items="items" />
+      <CardList :items="items" :toggle-favorite-status="toggleFavoriteStatus" />
     </div>
   </div>
 </template>

@@ -1,8 +1,7 @@
 <script setup>
-import { toggleFavoriteStatus } from '@/service/data.services'
 import CardItem from './CardItem.vue'
 
-defineProps({ items: Array })
+defineProps({ items: Array, toggleFavoriteStatus: Function })
 </script>
 
 <template>
