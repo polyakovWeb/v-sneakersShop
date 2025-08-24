@@ -1,14 +1,20 @@
+<script setup>
+import { procent } from '@/constants/constants'
+
+defineProps({ totalSum: Number, procentSum: Number })
+</script>
+
 <template>
   <div>
     <div class="flex items-end mb-4">
       <span>Итого:</span>
       <div class="flex-1 border-b border-slate-300 border-dashed"></div>
-      <span class="font-bold">21 498 руб.</span>
+      <span class="font-bold">{{ totalSum }} руб.</span>
     </div>
     <div class="flex items-end mb-6">
-      <span>Налог 5%:</span>
+      <span>Налог {{ procent }}%:</span>
       <div class="flex-1 border-b border-slate-300 border-dashed"></div>
-      <span class="font-bold">1074 руб.</span>
+      <span class="font-bold">{{ procentSum }} руб.</span>
     </div>
     <div class="flex relative">
       <button

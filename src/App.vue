@@ -18,6 +18,7 @@ const {
   getFavorites,
   cartButtonAction,
   deleteFromCart,
+  cartSum,
 } = useData()
 
 onMounted(async () => {
@@ -33,9 +34,11 @@ onMounted(async () => {
     :class="{ 'overflow-y-auto': isCartOpened }"
     :cart="cart"
     :deleteFromCart="deleteFromCart"
+    :totalSum="cartSum(cart).total"
+    :procentSum="cartSum(cart).procentSum"
   />
   <div class="w-4/5 m-auto bg-white rounded-xl my-21 shadow-xl">
-    <ShopHeader :toggle-cart-visible />
+    <ShopHeader :toggle-cart-visible :totalSum="cartSum(cart).total" />
     <div>
       <SearchBar @update-items="(filters) => updateItems(filters)" />
       <CardList

@@ -2,7 +2,13 @@
 import CartFooter from './CartFooter.vue'
 import CartHeader from './CartHeader.vue'
 import CartList from './CartList.vue'
-defineProps({ cart: Array, toggleCartVisible: Function, deleteFromCart: Function })
+defineProps({
+  cart: Array,
+  toggleCartVisible: Function,
+  deleteFromCart: Function,
+  totalSum: Number,
+  procentSum: Number,
+})
 </script>
 
 <template>
@@ -16,7 +22,7 @@ defineProps({ cart: Array, toggleCartVisible: Function, deleteFromCart: Function
   >
     <CartHeader :toggle-cart-visible />
     <CartList :deleteFromCart="deleteFromCart" :cart="cart" />
-    <CartFooter class="justify-self-end mt-auto" />
+    <CartFooter class="justify-self-end mt-auto" :totalSum="totalSum" :procentSum="procentSum" />
   </div>
 </template>
 

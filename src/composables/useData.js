@@ -1,4 +1,4 @@
-import { sortByDefault } from '@/constants/constants'
+import { procent, sortByDefault } from '@/constants/constants'
 import axios from 'axios'
 import { ref } from 'vue'
 
@@ -114,6 +114,14 @@ export function useData() {
     }
   }
 
+  const cartSum = (arr) => {
+    const total = Math.round(
+      arr.reduce((sum, currItem) => sum + currItem.price, 0) * ((100 + procent) / 100),
+    )
+    const procentSum = Math.round((total * procent) / (100 + procent))
+    return { total, procentSum }
+  }
+
   return {
     items,
     favorites,
@@ -126,5 +134,6 @@ export function useData() {
     getFavorites,
     deleteFromCart,
     cartButtonAction,
+    cartSum,
   }
 }

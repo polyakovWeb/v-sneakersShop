@@ -1,5 +1,5 @@
 <script setup>
-defineProps({ toggleCartVisible: Function })
+defineProps({ toggleCartVisible: Function, totalSum: Number })
 </script>
 
 <template>
@@ -18,7 +18,7 @@ defineProps({ toggleCartVisible: Function })
           @click="toggleCartVisible"
         >
           <img src="/cart.svg" alt="Cart" />
-          <span>1205 руб.</span>
+          <span>{{ totalSum }} руб.</span>
         </li>
         <li class="flex gap-2 cursor-pointer hover:translate-y-1 transition">
           <img src="/heart.svg" alt="Favorites" />

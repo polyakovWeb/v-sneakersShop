@@ -1,5 +1,4 @@
 <script setup>
-// import { useData } from '@/composables/useData'
 import CartListItem from './CartListItem.vue'
 
 defineProps({ cart: Array, deleteFromCart: Function })

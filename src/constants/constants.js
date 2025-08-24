@@ -1,4 +1,5 @@
 export const sortByDefault = 'title'
+export const procent = 5 //%
 
 export const options = [
   { value: sortByDefault, desc: 'По названию (увелич.)' }, //title
