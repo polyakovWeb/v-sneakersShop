@@ -1,4 +1,5 @@
 <script setup>
+import { toggleFavoriteStatus } from '@/service/data.services'
 import CardItem from './CardItem.vue'
 
 defineProps({ items: Array })
@@ -12,9 +13,9 @@ defineProps({ items: Array })
       :title="item.title"
       :price="item.price"
       :imageUrl="item.imageUrl"
-      :isChecked="false"
-      :isLiked="false"
-      @click="() => console.log(item)"
+      :isChecked="item.isChecked"
+      :isFavorite="item.isFavorite"
+      :toggle-favorite-status="() => toggleFavoriteStatus(item)"
     />
   </div>
 </template>
