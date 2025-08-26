@@ -20,8 +20,8 @@ export function useData() {
 
       let { data } = await axios.get(`${import.meta.env.VITE_API_URL}/items`, { params })
       // добавляем дополнительные свойства товара для удобства при фильтрации/сортировке
-      data = data.map((item) => ({
-        ...item,
+      data = data.map((dataItem) => ({
+        ...dataItem,
         isFavorite: false,
         favoriteItemsID: null,
         isAddedToCart: false,
@@ -34,32 +34,40 @@ export function useData() {
   }
 
   const getFavorites = async () => {
-    const { data: favItems } = await axios.get(`${import.meta.env.VITE_API_URL}/favorites`)
-    favorites.value = favItems
+    try {
+      const { data: favItems } = await axios.get(`${import.meta.env.VITE_API_URL}/favorites`)
+      favorites.value = favItems
 
-    const newItemsArr = items.value.map((oldItem) => {
-      const favItem = favItems.find((newItem) => oldItem.id === newItem.allItemsID)
+      const newItemsArr = items.value.map((oldItem) => {
+        const favItem = favItems.find((newItem) => oldItem.id === newItem.allItemsID)
 
-      if (favItem) {
-        return { ...oldItem, isFavorite: true, favoriteItemsID: favItem.favoriteItemsID }
-      }
+        if (favItem) {
+          return { ...oldItem, isFavorite: true, favoriteItemsID: favItem.favoriteItemsID }
+        }
 
-      return { ...oldItem, isFavorite: false, favoriteItemsID: null }
-    })
-    items.value = newItemsArr
+        return { ...oldItem, isFavorite: false, favoriteItemsID: null }
+      })
+      items.value = newItemsArr
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   const updateItems = async (filters) => {
-    const sortedItems = await getItems(filters)
+    try {
+      const sortedItems = await getItems(filters)
 
-    favorites.value.forEach((element) => {
-      const modifedItem = sortedItems.find((item) => element.allItemsID === item.id)
-      if (modifedItem) {
-        modifedItem.isFavorite = true
-        modifedItem.favoriteItemsID = element.favoriteItemsID
-      }
-    })
-    items.value = sortedItems
+      favorites.value.forEach((element) => {
+        const modifedItem = sortedItems.find((item) => element.allItemsID === item.id)
+        if (modifedItem) {
+          modifedItem.isFavorite = true
+          modifedItem.favoriteItemsID = element.favoriteItemsID
+        }
+      })
+      items.value = sortedItems
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   const toggleFavoriteStatus = async (oldItem) => {
@@ -104,6 +112,7 @@ export function useData() {
     cart.value.splice(cart.value.indexOf(item), 1)
     // сменить статус item (isAdded)
     item.isAddedToCart = false
+    setCartItems()
   }
 
   const cartButtonAction = (item) => {
@@ -112,7 +121,12 @@ export function useData() {
     } else {
       addToCart(item)
     }
+    setCartItems()
   }
+
+  const getCartItems = () => JSON.parse(localStorage.getItem('cartItems'))
+
+  const setCartItems = () => localStorage.setItem('cartItems', JSON.stringify(cart.value))
 
   const cartSum = (arr) => {
     const total = Math.round(
@@ -120,6 +134,26 @@ export function useData() {
     )
     const procentSum = Math.round((total * procent) / (100 + procent))
     return { total, procentSum }
+  }
+
+  const sendOrder = async (cart, totalPrice, procentPrice) => {
+    try {
+      const orderInfo = {
+        items: [...cart],
+        dateCreatingOrder: new Date(),
+        totalPrice,
+        procentPrice,
+      }
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/orders`, orderInfo)
+      for (const item of cart) {
+        if (item.isAddedToCart) item.isAddedToCart = false
+      }
+      return data.orderId
+    } catch (error) {
+      console.log(error)
+    } finally {
+      cart.splice(0, cart.length)
+    }
   }
 
   return {
@@ -135,5 +169,7 @@ export function useData() {
     deleteFromCart,
     cartButtonAction,
     cartSum,
+    sendOrder,
+    getCartItems,
   }
 }

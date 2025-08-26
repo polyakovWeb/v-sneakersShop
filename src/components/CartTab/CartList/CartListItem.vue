@@ -19,7 +19,7 @@ defineProps({
         class="opacity-40 hover:opacity-70 active:opacity-100"
         src="/close.svg"
         alt="Delete from cart"
-        @click="deleteFromCart()"
+        @click="deleteFromCart"
       />
     </button>
   </div>

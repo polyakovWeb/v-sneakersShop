@@ -19,11 +19,20 @@ const {
   cartButtonAction,
   deleteFromCart,
   cartSum,
+  getCartItems,
 } = useData()
 
 onMounted(async () => {
+  const savedCartItems = getCartItems() || []
+
   await getItems()
   await getFavorites()
+
+  cart.value = savedCartItems.map((savedItem) => {
+    const findItem = items.value.find((i) => i.id === savedItem.id)
+    findItem.isAddedToCart = true
+    return findItem
+  })
 })
 </script>
 
@@ -31,7 +40,6 @@ onMounted(async () => {
   <CartTab
     v-if="isCartOpened"
     :toggle-cart-visible="toggleCartVisible"
-    :class="{ 'overflow-y-auto': isCartOpened }"
     :cart="cart"
     :deleteFromCart="deleteFromCart"
     :totalSum="cartSum(cart).total"

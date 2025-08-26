@@ -5,7 +5,7 @@ defineProps({ cart: Array, deleteFromCart: Function })
 </script>
 
 <template>
-  <div class="my-7 flex flex-col gap-4">
+  <div v-auto-animate class="my-7 flex flex-col gap-4">
     <CartListItem
       v-for="(cartItem, index) in cart"
       :key="index"

@@ -1,11 +1,16 @@
 <script setup>
-defineProps({ toggleCartVisible: Function })
+defineProps({ toggleCartVisible: Function, clearOrder: Function })
 </script>
 
 <template>
   <div class="flex items-center gap-5">
     <svg
-      @click="toggleCartVisible"
+      @click="
+        () => {
+          toggleCartVisible()
+          clearOrder()
+        }
+      "
       class="rotate-180 cursor-pointer opacity-30 hover:-translate-x-1 hover:opacity-100 transition"
       width="18"
       height="16"
