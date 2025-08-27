@@ -6,6 +6,7 @@ import CardList from './components/CardList.vue'
 import SearchBar from './components/SearchBar.vue'
 import CartTab from './components/CartTab/CartTab.vue'
 import { useData } from './composables/useData'
+import { RouterView } from 'vue-router'
 
 const {
   items,
@@ -48,12 +49,7 @@ onMounted(async () => {
   <div class="w-4/5 m-auto bg-white rounded-xl my-21 shadow-xl">
     <ShopHeader :toggle-cart-visible :totalSum="cartSum(cart).total" />
     <div>
-      <SearchBar @update-items="(filters) => updateItems(filters)" />
-      <CardList
-        :items="items"
-        :toggle-favorite-status="toggleFavoriteStatus"
-        :cartButtonAction="cartButtonAction"
-      />
+      <RouterView />
     </div>
   </div>
 </template>

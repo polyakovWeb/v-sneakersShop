@@ -28,6 +28,7 @@ export function useData() {
       }))
 
       items.value = data
+      return data
     } catch (error) {
       console.log(error)
     }

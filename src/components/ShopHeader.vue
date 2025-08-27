@@ -1,16 +1,20 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
 defineProps({ toggleCartVisible: Function, totalSum: Number })
 </script>
 
 <template>
   <header class="flex justify-between p-[35px] items-center border-b-1 border-slate-300 mb-11">
-    <div class="flex gap-4 items-center">
-      <img class="size-10" src="/logo.png" alt="Logo" />
-      <div>
-        <h1 class="font-bold uppercase text-xl">V-SneakersShop</h1>
-        <p class="text-slate-500">Магазин лучших кроссовок</p>
+    <RouterLink to="/">
+      <div class="flex gap-4 items-center">
+        <img class="size-10" src="/logo.png" alt="Logo" />
+        <div>
+          <h1 class="font-bold uppercase text-xl">V-SneakersShop</h1>
+          <p class="text-slate-500">Магазин лучших кроссовок</p>
+        </div>
       </div>
-    </div>
+    </RouterLink>
     <nav>
       <ul class="flex gap-8">
         <li
@@ -20,14 +24,18 @@ defineProps({ toggleCartVisible: Function, totalSum: Number })
           <img src="/cart.svg" alt="Cart" />
           <span>{{ totalSum }} руб.</span>
         </li>
-        <li class="flex gap-2 cursor-pointer hover:translate-y-1 transition">
-          <img src="/heart.svg" alt="Favorites" />
-          <span>Закладки</span>
-        </li>
-        <li class="flex gap-2 cursor-pointer hover:translate-y-1 transition">
-          <img src="/profile.svg" alt="Profile" />
-          <span>Профиль</span>
-        </li>
+        <RouterLink to="/favorites">
+          <li class="flex gap-2 cursor-pointer hover:translate-y-1 transition">
+            <img src="/heart.svg" alt="Favorites" />
+            <span>Закладки</span>
+          </li>
+        </RouterLink>
+        <RouterLink to="/profile">
+          <li class="flex gap-2 cursor-pointer hover:translate-y-1 transition">
+            <img src="/profile.svg" alt="Profile" />
+            <span>Профиль</span>
+          </li>
+        </RouterLink>
       </ul>
     </nav>
   </header>
