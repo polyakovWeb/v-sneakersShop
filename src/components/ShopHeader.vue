@@ -1,7 +1,8 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 
-defineProps({ toggleCartVisible: Function, totalSum: Number })
+defineProps({ totalSum: Number })
+const emit = defineEmits(['changeCartVisible'])
 </script>
 
 <template>
@@ -19,7 +20,7 @@ defineProps({ toggleCartVisible: Function, totalSum: Number })
       <ul class="flex gap-8">
         <li
           class="flex gap-2 cursor-pointer hover:translate-y-1 transition"
-          @click="toggleCartVisible"
+          @click="emit('changeCartVisible')"
         >
           <img src="/cart.svg" alt="Cart" />
           <span>{{ totalSum }} руб.</span>

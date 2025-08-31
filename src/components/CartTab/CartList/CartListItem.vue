@@ -3,8 +3,8 @@ defineProps({
   title: String,
   price: Number,
   imageUrl: String,
-  deleteFromCart: Function,
 })
+const emit = defineEmits(['deleteFromCart'])
 </script>
 
 <template>
@@ -19,7 +19,7 @@ defineProps({
         class="opacity-40 hover:opacity-70 active:opacity-100"
         src="/close.svg"
         alt="Delete from cart"
-        @click="deleteFromCart"
+        @click="emit('deleteFromCart')"
       />
     </button>
   </div>

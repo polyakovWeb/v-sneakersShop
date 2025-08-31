@@ -8,6 +8,8 @@ defineProps({
   toggleFavoriteStatus: Function,
   cartButtonAction: Function,
 })
+
+const emit = defineEmits(['toggleFavoriteStatus', 'cartButtonAction'])
 </script>
 
 <template>
@@ -18,7 +20,7 @@ defineProps({
       class="size-8 absolute top-5 left-5 cursor-pointer active:opacity-50"
       :src="`${isFavorite ? '/like-2.svg' : '/like-1.svg'}`"
       alt="Liked/Unliked"
-      @click="toggleFavoriteStatus()"
+      @click="emit('toggleFavoriteStatus')"
     />
     <img class="size-28 mt-1 ml-4 mb-3" :src="imageUrl" alt="Sneakers item" />
     <p class="mb-3">{{ title }}</p>
@@ -31,7 +33,7 @@ defineProps({
         class="cursor-pointer active:opacity-50"
         :src="`${isAddedToCart ? '/checked.svg' : '/plus.svg'}`"
         alt="Add to cart"
-        @click="cartButtonAction()"
+        @click="emit('cartButtonAction')"
       />
     </div>
   </div>

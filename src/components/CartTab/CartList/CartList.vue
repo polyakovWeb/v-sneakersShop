@@ -1,7 +1,10 @@
 <script setup>
+import { inject } from 'vue'
 import CartListItem from './CartListItem.vue'
 
-defineProps({ cart: Array, deleteFromCart: Function })
+defineProps({ cart: Array })
+
+const { deleteFromCart } = inject('cart')
 </script>
 
 <template>
@@ -12,7 +15,7 @@ defineProps({ cart: Array, deleteFromCart: Function })
       :title="cartItem.title"
       :price="cartItem.price"
       :imageUrl="cartItem.imageUrl"
-      :deleteFromCart="() => deleteFromCart(cartItem)"
+      @deleteFromCart="deleteFromCart(cartItem)"
     />
   </div>
 </template>

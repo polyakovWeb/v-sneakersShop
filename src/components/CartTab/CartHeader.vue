@@ -1,5 +1,5 @@
 <script setup>
-defineProps({ toggleCartVisible: Function, clearOrder: Function })
+const emit = defineEmits(['changeCartVisible', 'clearOrder'])
 </script>
 
 <template>
@@ -7,8 +7,8 @@ defineProps({ toggleCartVisible: Function, clearOrder: Function })
     <svg
       @click="
         () => {
-          toggleCartVisible()
-          clearOrder()
+          emit('changeCartVisible')
+          emit('clearOrder')
         }
       "
       class="rotate-180 cursor-pointer opacity-30 hover:-translate-x-1 hover:opacity-100 transition"

@@ -5,8 +5,9 @@ defineProps({
   totalSum: Number,
   procentSum: Number,
   cart: Array,
-  sendingOrder: Function,
 })
+
+const emit = defineEmits(['sendingOrder'])
 </script>
 
 <template>
@@ -26,7 +27,7 @@ defineProps({
         :disabled="cart.length <= 0"
         type="button"
         class="bg-lime-400 relative py-4 rounded-2xl text-white font-semibold flex-1 cursor-pointer hover:bg-lime-500 active:bg-lime-600 disabled:bg-slate-600 disabled:cursor-not-allowed"
-        @click="sendingOrder"
+        @click="emit('sendingOrder')"
       >
         Оформить заказ
       </button>

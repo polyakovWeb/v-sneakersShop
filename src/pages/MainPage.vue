@@ -1,17 +1,23 @@
 <script setup>
+import CardList from '@/components/CardList.vue'
 import SearchBar from '@/components/SearchBar.vue'
-// import { useData } from '@/composables/useData'
+import { toggleFavoriteStatus, updateItems } from '@/services/fetchData.service'
+import { inject } from 'vue'
 
-// const { updateItems, toggleFavoriteStatus, cartButtonAction } = useData()
+const { itemsData } = inject('data')
+const { cartButtonAction } = inject('cart')
 
-defineProps({ items: Array, toggleFavoriteStatus: Function, cartButtonAction: Function })
+const handleUpdateItems = async (filters, reactItems = itemsData) => {
+  const newItems = await updateItems(filters)
+  reactItems.value = newItems
+}
 </script>
 
 <template>
-  <SearchBar @update-items="(filters) => updateItems(filters)" />
+  <SearchBar @update-items="handleUpdateItems" />
   <CardList
-    :items="items"
-    :toggle-favorite-status="toggleFavoriteStatus"
-    :cartButtonAction="cartButtonAction"
+    :items="itemsData"
+    @toggle-favorite-status="toggleFavoriteStatus"
+    @cartButtonAction="cartButtonAction"
   />
 </template>

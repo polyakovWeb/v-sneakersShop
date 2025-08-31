@@ -6,6 +6,8 @@ defineProps({
   toggleFavoriteStatus: Function,
   cartButtonAction: Function,
 })
+
+const emit = defineEmits(['toggleFavoriteStatus', 'cartButtonAction'])
 </script>
 
 <template>
@@ -18,8 +20,8 @@ defineProps({
       :imageUrl="item.imageUrl"
       :isAddedToCart="item.isAddedToCart"
       :isFavorite="item.isFavorite"
-      :toggle-favorite-status="() => toggleFavoriteStatus(item)"
-      :cartButtonAction="() => cartButtonAction(item)"
+      @toggle-favorite-status="emit('toggleFavoriteStatus', item)"
+      @cartButtonAction="emit('cartButtonAction', item)"
     />
   </div>
 </template>
