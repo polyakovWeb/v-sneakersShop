@@ -5,6 +5,7 @@ defineProps({
   imageUrl: String,
   isFavorite: Boolean,
   isAddedToCart: Boolean,
+  onFavoritePage: Boolean,
   toggleFavoriteStatus: Function,
   cartButtonAction: Function,
 })
@@ -17,6 +18,7 @@ const emit = defineEmits(['toggleFavoriteStatus', 'cartButtonAction'])
     class="border-slate-100 border-1 rounded-4xl relative p-4 shadow-md hover:-translate-y-5 transition"
   >
     <img
+      v-if="!onFavoritePage"
       class="size-8 absolute top-5 left-5 cursor-pointer active:opacity-50"
       :src="`${isFavorite ? '/like-2.svg' : '/like-1.svg'}`"
       alt="Liked/Unliked"
@@ -30,6 +32,7 @@ const emit = defineEmits(['toggleFavoriteStatus', 'cartButtonAction'])
         <b>{{ price }} руб.</b>
       </div>
       <img
+        v-if="!onFavoritePage"
         class="cursor-pointer active:opacity-50"
         :src="`${isAddedToCart ? '/checked.svg' : '/plus.svg'}`"
         alt="Add to cart"

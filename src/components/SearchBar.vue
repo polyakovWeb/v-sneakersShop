@@ -16,7 +16,7 @@ watch(queryParams, () => emit('updateItems', queryParams))
 </script>
 
 <template>
-  <div class="px-15">
+  <div>
     <div class="flex justify-between">
       <h2 class="font-bold text-2xl">Все кроссовки</h2>
       <div class="flex gap-4 items-end">

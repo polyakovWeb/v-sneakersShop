@@ -72,7 +72,7 @@ provide('cart', { cartButtonAction, deleteFromCart })
   />
   <div class="w-4/5 m-auto bg-white rounded-xl my-21 shadow-xl">
     <ShopHeader :totalSum="cartSum(cart).total" @changeCartVisible="toggleCartVisible" />
-    <div>
+    <div class="px-15">
       <RouterView />
     </div>
   </div>
