@@ -3,7 +3,7 @@ import CardItem from './CardItem.vue'
 
 defineProps({
   items: Array,
-  onFavoritePage: Boolean, //для страницы "Закладки"
+  hideButtons: Boolean, //для страницы "Закладки"
   toggleFavoriteStatus: Function,
   cartButtonAction: Function,
 })
@@ -21,7 +21,7 @@ const emit = defineEmits(['toggleFavoriteStatus', 'cartButtonAction'])
       :imageUrl="item.imageUrl"
       :isAddedToCart="item.isAddedToCart"
       :isFavorite="item.isFavorite"
-      :onFavoritePage="onFavoritePage"
+      :hideButtons="hideButtons"
       @toggle-favorite-status="emit('toggleFavoriteStatus', item)"
       @cartButtonAction="emit('cartButtonAction', item)"
     />

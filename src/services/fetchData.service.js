@@ -50,6 +50,16 @@ export const getFavorites = async (itemsState) => {
   }
 }
 
+export const getOrders = async () => {
+  try {
+    const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/orders`)
+    console.log(data)
+    return data
+  } catch (error) {
+    console.log(error)
+  }
+}
+
 export const updateItems = async (filters) => {
   try {
     const newItems = await getItems(filters)
